@@ -76,17 +76,16 @@ export default function Header() {
         </div>
         <NavigationMenu>
           <NavigationMenuList>
-            <NavigationMenuItem className={"hidden md:flex"}>
-              {navLinks.map((navLink) => (
+            {navLinks.map((navLink) => (
+              <NavigationMenuItem key={navLink.id} className={"hidden md:flex"}>
                 <NavigationMenuLink
-                  key={navLink.id}
                   className={navigationMenuTriggerStyle().concat(
                     " text-white hover:bg-input/20! focus:bg-input/20",
                   )}
                   render={<Link href={navLink.link}>{navLink.label}</Link>}
                 />
-              ))}
-            </NavigationMenuItem>
+              </NavigationMenuItem>
+            ))}
           </NavigationMenuList>
         </NavigationMenu>
         <div className="ml-8 p-4 gap-2 w-full flex flex-1 justify-end">
@@ -123,6 +122,19 @@ export default function Header() {
                   }
                 />
               </DrawerHeader>
+              <div className="flex-1 p-4">
+                <div className="size-full flex flex-col gap-4">
+                  {navLinks.map((navLink) => (
+                    <Link
+                      key={navLink.id}
+                      href={navLink.link}
+                      className="flex items-center gap-2 text-2xl font-medium"
+                    >
+                      {navLink.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </DrawerContent>
           </Drawer>
           <ThemeToggle />
