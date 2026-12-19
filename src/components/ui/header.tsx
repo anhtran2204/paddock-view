@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "./button";
+import { Button, buttonVariants } from "./button";
 import Logo from "@/components/ui/logo";
 import { ThemeToggle } from "./theme-toggle";
 import {
@@ -20,6 +20,7 @@ import {
   DrawerTrigger,
 } from "./drawer";
 import { Menu, X } from "lucide-react";
+import { cn } from "cn";
 
 const navLinks = [
   {
@@ -125,13 +126,32 @@ export default function Header() {
               <div className="flex-1 p-4">
                 <div className="size-full flex flex-col gap-4">
                   {navLinks.map((navLink) => (
-                    <Link
+                    // <Link
+                    //   key={navLink.id}
+                    //   href={navLink.link}
+                    //   className="flex items-center gap-2 text-2xl font-medium"
+                    // >
+                    //   {navLink.label}
+                    // </Link>
+                    <DrawerClose
                       key={navLink.id}
-                      href={navLink.link}
-                      className="flex items-center gap-2 text-2xl font-medium"
-                    >
-                      {navLink.label}
-                    </Link>
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href={navLink.link}
+                          className={cn(
+                            buttonVariants({
+                              variant: "secondary",
+                              size: "sm",
+                            }),
+                            "flex justify-start items-center hover:p-4 gap-2 text-2xl font-medium",
+                          )}
+                        >
+                          {navLink.label}
+                        </Link>
+                      }
+                      className={"p-4"}
+                    />
                   ))}
                 </div>
               </div>
