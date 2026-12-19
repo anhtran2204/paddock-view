@@ -39,6 +39,7 @@
     "eslint-plugin-prettier": "^5.5.6",
     "eslint-plugin-tailwindcss": "^4.4.0",
     "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.9.9",
     "semantic-release": "^26.0.2",
     "tailwindcss": "^4",
@@ -64,5 +65,12 @@
       "@semantic-release/release-notes-generator",
       "@semantic-release/github"
     ]
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,jsx,ts,tsx}": [
+      "eslint --fix --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml,yaml}": "prettier --write"
   }
 }

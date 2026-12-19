@@ -77,8 +77,10 @@ build, and the tests that now exist. The only CI today is the release workflow b
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/), for
 example `feat(ui): add standings table` or `fix: handle empty calendar`. Run
 `pnpm commit` for a guided prompt (commitizen with `cz-conventional-changelog`).
-`pnpm install` installs a husky `commit-msg` hook that rejects messages failing
-`@commitlint/config-conventional`. Squash-merge titles must follow the same format,
+`pnpm install` installs husky hooks: a `commit-msg` hook that rejects messages failing
+`@commitlint/config-conventional`, and a `pre-commit` hook that runs lint-staged:
+`eslint --fix` and `prettier --write` on staged files, failing the commit on lint
+errors ESLint cannot fix. Squash-merge titles must follow the same format,
 because they become the commits on `main`.
 
 On every push to `main`, [the release workflow](../.github/workflows/release.yml)
