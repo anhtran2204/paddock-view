@@ -70,7 +70,22 @@ implementation and backend CI/CD follow acceptance of the fixture-backed outline
 Keep commits reviewable. Separate unrelated cleanups, do not overwrite another
 contributor's working changes, and explain a new dependency with the concrete
 requirement it satisfies. Before public access, add CI checks for lint, types,
-build, and the tests that now exist. CI setup is not present today.
+build, and the tests that now exist. The only CI today is the release workflow below.
+
+## Commit messages and releases
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/), for
+example `feat(ui): add standings table` or `fix: handle empty calendar`. Run
+`pnpm commit` for a guided prompt (commitizen with `cz-conventional-changelog`).
+`pnpm install` installs a husky `commit-msg` hook that rejects messages failing
+`@commitlint/config-conventional`. Squash-merge titles must follow the same format,
+because they become the commits on `main`.
+
+On every push to `main`, [the release workflow](../.github/workflows/release.yml)
+runs semantic-release: `fix` cuts a patch, `feat` a minor, and a `BREAKING CHANGE:`
+footer or `!` after the type a major. It creates a `vX.Y.Z` tag and a GitHub
+release with generated notes. It does not publish to npm, commit a changelog, or
+bump `package.json`; tags and GitHub releases are the version record.
 
 ## Graphify workflow
 
