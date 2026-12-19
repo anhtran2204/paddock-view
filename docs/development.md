@@ -84,9 +84,10 @@ errors ESLint cannot fix. Squash-merge titles must follow the same format,
 because they become the commits on `main`.
 
 On every push to `main`, [the release workflow](../.github/workflows/release.yml)
-runs semantic-release: `fix` cuts a patch, `feat` a minor, and a `BREAKING CHANGE:`
-footer or `!` after the type a major. It creates a `vX.Y.Z` tag and a GitHub
-release with generated notes. It does not publish to npm, commit a changelog, or
+runs semantic-release: `fix` cuts a patch, and `feat` or a breaking change (a
+`BREAKING CHANGE:` footer or `!` after the type) a minor. While in 0.x, breaking
+changes stay minor; remove `releaseRules` in `package.json` when ready for 1.0.0.
+It creates a `vX.Y.Z` tag and a GitHub release with generated notes. It does not publish to npm, commit a changelog, or
 bump `package.json`; tags and GitHub releases are the version record.
 
 ## Graphify workflow
